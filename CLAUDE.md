@@ -41,7 +41,7 @@ file document that the stats screen reads.
 
 ## Project rules
 
-- The default branch is `develop`; there is no `main`.
+- The default branch is `develop`; `main` is older and has diverged. Branch from `develop`.
 - Features are built separately in `train_model.py` and `ml_service.py`. Change both, then retrain.
 - Dates are stored as `DD-MM-YYYY` strings, so sorting them as text is not chronological.
 - Statement headers and categories arrive in Hebrew. Category names are translated in `routes/upload.py`,
