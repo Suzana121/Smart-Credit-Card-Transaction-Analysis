@@ -1,0 +1,4 @@
+# Only rules that catch code that breaks at runtime: syntax errors, invalid
+# comparisons, undefined names. Style rules can be added gradually.
+[lint]
+select = ["E9", "F63", "F7", "F82"]

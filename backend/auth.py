@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from flask_bcrypt import Bcrypt
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
 from google.cloud import firestore
+from google.cloud.firestore_v1.base_query import FieldFilter
 import cloudinary
 import cloudinary.uploader
 import smtplib
@@ -129,6 +130,7 @@ def update_account():
         if not current_doc.exists:
             return jsonify({"error": "User not found"}), 404
         current_data = current_doc.to_dict()
+        old_name     = current_data.get("username", "")
 
         if new_email and new_email != current_data.get("email", ""):
             if users_ref.where("email", "==", new_email).limit(1).get():
